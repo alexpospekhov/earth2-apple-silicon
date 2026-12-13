@@ -20,13 +20,13 @@ thumbnail: https://huggingface.co/alexpospekhov/FourCastNet3-Apple-Silicon-MLX/r
 # FourCastNet 3 on Apple Silicon (MLX)
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">Collection</a> |
   <a href="https://huggingface.co/nvidia/fourcastnet3">Base Model</a> |
-  <a href="https://huggingface.co/papers/2507.12144">Paper (arXiv:2507.12144)</a>
+  <a href="https://huggingface.co/papers/2507.12144">Paper</a>
 </p>
 
-Pure Apple MLX conversion of the 10-block latent processor from [nvidia/fourcastnet3](https://huggingface.co/nvidia/fourcastnet3), with 710.87M real parameters on a 360x720 global atmospheric grid. Complex spectral weights are split into pure-real safetensors with zero PyTorch, zero CUDA, and zero pickle files. On an idle M3 Max GPU, MLX BF16 runs a 10-block latent step in 3.26 s median, 60.9x faster than 198.9 s CPU FP32.
+Pure Apple MLX conversion of the 10-block latent processor from [nvidia/fourcastnet3](https://huggingface.co/nvidia/fourcastnet3), with 710.87M real parameters on a 360x720 global atmospheric grid. Complex spectral weights are split into explicit real and imaginary safetensors that load in MLX without PyTorch. On an idle M3 Max GPU, MLX BF16 runs a 10-block latent step in 3.26 s median, 60.9x faster than 198.9 s CPU FP32.
 
 <img src="./assets/showcase-fourcastnet3-milton-48h-mlx.png" alt="Live FourCastNet 3 48-hour global 0.25-degree Hurricane Milton forecast on Apple M3 Max MLX BF16 GPU vs real NOAA GFS landfall truth" />
 
@@ -72,7 +72,7 @@ Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon]
 
 ## Credits and license
 
-Original architecture and weights by NVIDIA Corporation ([nvidia/fourcastnet3](https://huggingface.co/nvidia/fourcastnet3)), licensed under Apache 2.0. This Apple Silicon conversion retains the Apache 2.0 license and ships zero pickle files.
+Original architecture and weights by NVIDIA Corporation ([nvidia/fourcastnet3](https://huggingface.co/nvidia/fourcastnet3)), licensed under Apache 2.0. This Apple Silicon conversion retains the Apache 2.0 license and distributes weights in safetensors format.
 
 ```bibtex
 @misc{nvidia2026fourcastnet3,

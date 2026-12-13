@@ -21,18 +21,15 @@ thumbnail: https://huggingface.co/alexpospekhov/cBottle-Apple-Silicon-CoreAI/res
 # cBottle HEALPix 64 on Apple Silicon (Core AI)
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">Collection</a> |
   <a href="https://huggingface.co/nvidia/cbottle">Base Model</a> |
-  <a href="https://huggingface.co/papers/2505.06474">Paper (arXiv:2505.06474)</a>
+  <a href="https://huggingface.co/papers/2505.06474">Paper</a>
 </p>
 
-Native Apple Core AI conversion of [nvidia/cbottle](https://huggingface.co/nvidia/cbottle), a 148.82M parameter HEALPix level-6 SongUNetHPX64 generative climate model predicting 45 global atmospheric and ocean fields across 12x64x64 spherical faces. Compiled ahead-of-time for Apple Silicon Metal GPU with zero PyTorch or CUDA dependencies at inference time.
+Native Apple Core AI conversion of [nvidia/cbottle](https://huggingface.co/nvidia/cbottle), a 148.82M parameter HEALPix level-6 SongUNetHPX64 generative climate model predicting 45 global atmospheric and ocean fields across 12x64x64 spherical faces. Compiled ahead-of-time for Apple Silicon Metal GPU via Apple Core AI 1.0 GA.
 
 <img src="./assets/showcase-cbottle-earth-globe.png" alt="Live cBottle 18-step Planet Earth 3D TCWV globe, OLR cloud tops, and global 2 m temperature generated on Apple M3 Max Core AI GPU from real AMIP SST" />
-
-<img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
-<img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 
 ## What changed during porting
 
@@ -82,7 +79,7 @@ Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0
 
 - Apple Neural Engine compilation produces a 461.6 MB bundle, but loading fails at runtime (`AIModelError 1`) because the 49,152-element HEALPix face gather exceeds Neural Engine gather limits. Use Metal GPU specialization instead.
 - This package compiles the level-6 coarse denoising backbone (`hp64`). Multi-step EDM diffusion scheduling and super-resolution stages remain host-side.
-- Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
+- Ships compiled Core AI .h15c.aimodelc packages with SHA256SUMS verification.
 
 ## Credits and license
 

@@ -3,7 +3,7 @@
   <desc>60.9x BF16 speedup and 24.6x FP32 speedup over CPU baseline, plus per-block peak activation exceeding the 65,504 FP16 ceiling at block 9.</desc>
   <rect x="1" y="1" width="1198" height="608" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
   <text x="48.0" y="52.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#e6edf3" text-anchor="start">FourCastNet 3 on Idle M3 Max MLX: 60.9x Speedup &amp; Block-9 Overflow</text>
-  <text x="48.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8b949e" text-anchor="start">710.87M real params, 10 SNO blocks, 360x720 global 6h step · Pure Apple MLX 0.32.5 (zero PyTorch, zero CUDA)</text>
+  <text x="48.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8b949e" text-anchor="start">710.87M real params, 10 SNO blocks, 360x720 global 6h step · Apple MLX 0.32.5 (real/imag safetensors)</text>
   <rect x="48" y="108" width="540" height="454" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
   <text x="72.0" y="144.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Full 10-Block Step Speedup vs CPU (higher is faster)</text>
   <text x="72.0" y="188.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start">MLX BF16 (1.42 GB · 11.24 GB peak)</text>

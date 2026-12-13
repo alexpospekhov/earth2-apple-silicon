@@ -92,10 +92,10 @@
   <text x="48.0" y="638.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">StormScope-GOES-MRMS</text>
   <text x="48.0" y="656.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI GPU FP16</text>
   <rect x="410.0" y="628" width="307.8" height="24" rx="5" fill="#0969da"/>
-  <text x="727.8" y="646.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">852.9 ms (3-exp 5-NFE)</text>
+  <text x="727.8" y="646.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">852.9 ms (3 experts, 5 NFE)</text>
   <rect x="1028" y="626" width="124" height="28" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
   <text x="1090.0" y="645.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="middle">1.000000</text>
-  <text x="48.0" y="683.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">FourCastNet 3 (10 blk)</text>
+  <text x="48.0" y="683.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">FourCastNet 3 (10-block)</text>
   <text x="48.0" y="701.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">MLX BF16 GPU</text>
   <rect x="410.0" y="673" width="368.9" height="24" rx="5" fill="#9a6700"/>
   <text x="788.9" y="691.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">3.26 s (60.9x CPU)</text>

@@ -22,17 +22,14 @@ thumbnail: https://huggingface.co/alexpospekhov/StormScope-NSRDB-Apple-Silicon-C
 # StormScope-NSRDB on Apple Silicon (Core AI)
 
 <p align="center">
-  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
-  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">Collection</a> |
   <a href="https://huggingface.co/nvidia/StormScope-NSRDB">Base Model</a>
 </p>
 
 Native Apple Core AI conversion of [nvidia/StormScope-NSRDB](https://huggingface.co/nvidia/StormScope-NSRDB), a 6.65M parameter StormCastUNet deterministic irradiance regressor for 3 km CONUS solar irradiance prediction over a 1024x1792 grid. Compiled ahead-of-time for Apple Silicon Metal GPU in full-CONUS FP16, full-CONUS FP32, and 256x256 tile FP16 variants.
 
 <img src="./assets/showcase-stormscope-nsrdb-milton.png" alt="Live StormScope-NSRDB 3 km CONUS solar irradiance prediction during Category 5 Hurricane Milton on Apple M3 Max Core AI GPU" />
-
-<img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
-<img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 
 ## What changed during porting
 
@@ -80,7 +77,7 @@ Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0
 
 - Full 1024x1792 Apple Neural Engine compilation exceeds the 32 MB ANE SRAM tiling budget and fails compile timeout; the 256x256 ANE bundle fails at runtime load (`AIModelError 1`). Metal GPU specialization compiles in under 2 s and reaches 129.46 dB in FP32.
 - Full-frame 1024x1792 Core AI GPU inference peaks at 17 to 22 GB `phys_footprint` (with 13 GB swapped under concurrent load) despite the 12.3 MB bundle size; use the 256x256 tiled build on 16 to 24 GB Macs.
-- Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
+- Ships compiled Core AI .h15c.aimodelc packages with SHA256SUMS verification.
 
 ## Credits and license
 
