@@ -1,0 +1,28 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Copyright (c) 2026 Alex Pospekhov
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+Upstream Model Weights & Derivative Licenses:
+
+This repository contains conversion scripts, benchmark harnesses, and model cards
+licensed under Apache 2.0. Each converted weight package on Hugging Face retains
+the exact license of its upstream NVIDIA checkpoint:
+
+- Apache 2.0: EGM-4B, Kumo-Anomaly, Kumo-Forecast, cBottle, FourCastNet 3
+- OpenMDW-1.1: Nemotron-3-Embed-1B, Nemotron-3.5-Embed-1B, Nemotron-3.5-Rerank-1B, StormScope-NSRDB
+- NVIDIA Open Model License: nemotron-page-elements-v3, Cosmos-Embed1-448p-anomaly-detection, stormscope-goes-mrms

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" role="img">
+  <title>12-Model Apple Silicon Placement, Latency, and FP64 Parity Overview</title>
+  <desc>Measured median latency on log scale and IEEE-754 FP64 cosine similarity across all 12 ported NVIDIA models on M3 Max.</desc>
+  <rect x="1" y="1" width="1198" height="858" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="48.0" y="52.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#1f2328" text-anchor="start">12-Model Apple Silicon Placement, Latency &amp; FP64 Parity</text>
+  <text x="48.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#59636e" text-anchor="start">M3 Max 48 GB UMA · macOS 27.3 RC · Core AI 1.0 GA, Core ML 9, MLX 0.32.5 · Independent FP64 oracle (31 tensors)</text>
+  <rect x="48" y="101" width="16" height="16" rx="4" fill="#1a7f37"/>
+  <text x="72.0" y="114.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1f2328" text-anchor="start">Apple Neural Engine (0% GPU)</text>
+  <rect x="378" y="101" width="16" height="16" rx="4" fill="#0969da"/>
+  <text x="402.0" y="114.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1f2328" text-anchor="start">Core AI Metal GPU (FP32 also 1.0000)</text>
+  <rect x="782" y="101" width="16" height="16" rx="4" fill="#9a6700"/>
+  <text x="806.0" y="114.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#1f2328" text-anchor="start">Apple MLX GPU (BF16 / 4-bit)</text>
+  <text x="48.0" y="152.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#59636e" text-anchor="start">MODEL &amp; TARGET</text>
+  <text x="410.0" y="152.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#59636e" text-anchor="start">MEDIAN LATENCY (LOG SCALE, LOWER IS FASTER)</text>
+  <text x="1152.0" y="152.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#59636e" text-anchor="end">FP64 COSINE</text>
+  <line x1="410.0" y1="166" x2="410.0" y2="718" stroke="#d8dee4" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="410.0" y="740.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#59636e" text-anchor="middle">1 ms</text>
+  <line x1="515.0" y1="166" x2="515.0" y2="718" stroke="#d8dee4" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="515.0" y="740.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#59636e" text-anchor="middle">10 ms</text>
+  <line x1="620.0" y1="166" x2="620.0" y2="718" stroke="#d8dee4" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="620.0" y="740.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#59636e" text-anchor="middle">100 ms</text>
+  <line x1="725.0" y1="166" x2="725.0" y2="718" stroke="#d8dee4" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="725.0" y="740.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#59636e" text-anchor="middle">1 s</text>
+  <line x1="830.0" y1="166" x2="830.0" y2="718" stroke="#d8dee4" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="830.0" y="740.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#59636e" text-anchor="middle">10 s</text>
+  <rect x="36" y="168" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
+  <text x="48.0" y="188.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Cosmos-Embed1 Text</text>
+  <text x="48.0" y="206.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI ANE FP16</text>
+  <rect x="410.0" y="178" width="50.2" height="24" rx="5" fill="#1a7f37"/>
+  <text x="470.2" y="196.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">3.0 ms</text>
+  <rect x="1028" y="176" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="195.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999994</text>
+  <text x="48.0" y="233.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Kumo-Forecast 1.2</text>
+  <text x="48.0" y="251.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI ANE FP16</text>
+  <rect x="410.0" y="223" width="142.5" height="24" rx="5" fill="#1a7f37"/>
+  <text x="562.5" y="241.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">22.7 ms (11.9 GPU)</text>
+  <rect x="1028" y="221" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="240.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999995</text>
+  <rect x="36" y="258" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
+  <text x="48.0" y="278.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Page Elements v3</text>
+  <text x="48.0" y="296.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI ANE FP16</text>
+  <rect x="410.0" y="268" width="171.0" height="24" rx="5" fill="#1a7f37"/>
+  <text x="591.0" y="286.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">42.5 ms (2.21x GPU)</text>
+  <rect x="1028" y="266" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="285.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999921</text>
+  <text x="48.0" y="323.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Nemotron-3.5-Rerank</text>
+  <text x="48.0" y="341.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core ML 9 LUT8 ANE</text>
+  <rect x="410.0" y="313" width="175.8" height="24" rx="5" fill="#1a7f37"/>
+  <text x="595.8" y="331.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">47.2 ms · 879 MB</text>
+  <rect x="1028" y="311" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="330.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999986</text>
+  <rect x="36" y="348" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
+  <text x="48.0" y="368.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Nemotron-3-Embed-1B</text>
+  <text x="48.0" y="386.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core ML 9 LUT8 ANE</text>
+  <rect x="410.0" y="358" width="175.8" height="24" rx="5" fill="#1a7f37"/>
+  <text x="595.8" y="376.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">47.2 ms · 879 MB</text>
+  <rect x="1028" y="356" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="375.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999083</text>
+  <text x="48.0" y="413.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Kumo-Anomaly</text>
+  <text x="48.0" y="431.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI ANE FP16</text>
+  <rect x="410.0" y="403" width="178.5" height="24" rx="5" fill="#1a7f37"/>
+  <text x="598.5" y="421.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">50.1 ms (2.26x GPU)</text>
+  <rect x="1028" y="401" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="420.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999906</text>
+  <rect x="36" y="438" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
+  <text x="48.0" y="458.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Nemotron-3.5 Vision</text>
+  <text x="48.0" y="476.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI ANE FP16</text>
+  <rect x="410.0" y="448" width="251.4" height="24" rx="5" fill="#1a7f37"/>
+  <text x="671.4" y="466.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">247.6 ms (174 GPU)</text>
+  <rect x="1028" y="446" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="1090.0" y="465.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999792</text>
+  <text x="48.0" y="503.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Cosmos-Embed1 Vision</text>
+  <text x="48.0" y="521.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI GPU FP16</text>
+  <rect x="410.0" y="493" width="270.4" height="24" rx="5" fill="#0969da"/>
+  <text x="690.4" y="511.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">376.0 ms</text>
+  <rect x="1028" y="491" width="124" height="28" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+  <text x="1090.0" y="510.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="middle">0.999975</text>
+  <rect x="36" y="528" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
+  <text x="48.0" y="548.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">StormScope-NSRDB</text>
+  <text x="48.0" y="566.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI GPU FP16</text>
+  <rect x="410.0" y="538" width="301.8" height="24" rx="5" fill="#0969da"/>
+  <text x="721.8" y="556.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">747.9 ms</text>
+  <rect x="1028" y="536" width="124" height="28" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+  <text x="1090.0" y="555.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="middle">1.000000</text>
+  <text x="48.0" y="593.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">cBottle HEALPix 64</text>
+  <text x="48.0" y="611.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI GPU FP16</text>
+  <rect x="410.0" y="583" width="304.6" height="24" rx="5" fill="#0969da"/>
+  <text x="724.6" y="601.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">794.4 ms (18x 25.1s)</text>
+  <rect x="1028" y="581" width="124" height="28" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+  <text x="1090.0" y="600.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="middle">0.999999</text>
+  <rect x="36" y="618" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
+  <text x="48.0" y="638.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">StormScope-GOES-MRMS</text>
+  <text x="48.0" y="656.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI GPU FP16</text>
+  <rect x="410.0" y="628" width="307.8" height="24" rx="5" fill="#0969da"/>
+  <text x="727.8" y="646.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">852.9 ms (3-exp 5-NFE)</text>
+  <rect x="1028" y="626" width="124" height="28" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
+  <text x="1090.0" y="645.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="middle">1.000000</text>
+  <text x="48.0" y="683.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">FourCastNet 3 (10 blk)</text>
+  <text x="48.0" y="701.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">MLX BF16 GPU</text>
+  <rect x="410.0" y="673" width="368.9" height="24" rx="5" fill="#9a6700"/>
+  <text x="788.9" y="691.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">3.26 s (60.9x CPU)</text>
+  <rect x="1028" y="671" width="124" height="28" rx="6" fill="#fff8c5" stroke="#9a6700" stroke-width="1"/>
+  <text x="1090.0" y="690.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#9a6700" text-anchor="middle">0.999788</text>
+  <rect x="48" y="758" width="1104" height="58" rx="10" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
+  <rect x="48" y="758" width="6" height="58" rx="3" fill="#9a6700"/>
+  <text x="68.0" y="783.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Model #12 · EGM-4B (MLX 4-bit GPU, 4.19 GB)</text>
+  <text x="68.0" y="805.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Generative grounding: 30.0-40.0 tok/s (5.6-11.0 s w/ &lt;think&gt;) · 6.68 GB peak Metal · Mean KL 0.001629 (455,808 logprobs, 3/3 top-1)</text>
+  <rect x="1028" y="773" width="124" height="28" rx="6" fill="#fff8c5" stroke="#9a6700" stroke-width="1"/>
+  <text x="1090.0" y="792.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#9a6700" text-anchor="middle">0.999718</text>
+  <text x="48.0" y="842.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#59636e" text-anchor="start">Note: Cosmos-Embed1 is one hybrid model shown by branch (Text ANE + Vision GPU). All 4 Core AI FP32 GPU builds + FCN3 MLX FP32 reach cos 1.00000.</text>
+</svg>

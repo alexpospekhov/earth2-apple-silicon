@@ -1,0 +1,12 @@
+{
+  "architectures": ["SongUNetHPX64"],
+  "model_type": "cbottle",
+  "base_model": "nvidia/cbottle",
+  "runtime": "coreai",
+  "coreai_build": "3610.5.4",
+  "parameters": 148820000,
+  "input_shape": [12, 78, 64, 64],
+  "output_shape": [12, 45, 64, 64],
+  "preferred_compute": "gpu",
+  "license": "apache-2.0"
+}

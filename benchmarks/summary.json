@@ -1,0 +1,241 @@
+{
+  "repository": "alexpospekhov/earth2-apple-silicon",
+  "host": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 16-core h15c ANE, 48 GB UMA",
+  "software": "macOS 27.3 RC, Core AI 1.0 GA (coreai-build 3610.5.4), Core ML 9, MLX 0.32.5",
+  "models_count": 4,
+  "hf_packages": [
+    "alexpospekhov/FourCastNet3-Apple-Silicon-MLX",
+    "alexpospekhov/cBottle-Apple-Silicon-CoreAI",
+    "alexpospekhov/StormScope-GOES-MRMS-Apple-Silicon-CoreAI",
+    "alexpospekhov/StormScope-NSRDB-Apple-Silicon-CoreAI"
+  ],
+  "fp64_oracle": {
+    "precision": "IEEE-754 double (FP64)",
+    "audits": {
+      "StormScopeNSRDB_tile_gpu": {
+        "numel": 65536,
+        "snr_db": 63.231,
+        "psnr_db": 76.952,
+        "cos": 0.9999999,
+        "mae": 0.00010362035923661486,
+        "max_abs": 0.0009678900241851807
+      },
+      "StormScopeNSRDB_full_fp16": {
+        "numel": 1835008.0,
+        "snr_db": 66.216,
+        "psnr_db": 80.422,
+        "cos": 0.9999999,
+        "mae": 7.26967290662271e-05,
+        "max_abs": 0.0009505748748779297
+      },
+      "StormScopeNSRDB_full_fp32": {
+        "numel": 1835008.0,
+        "snr_db": 129.456,
+        "psnr_db": 143.663,
+        "cos": 1,
+        "mae": 4.722773131301697e-08,
+        "max_abs": 8.791685104370117e-07
+      },
+      "cBottle_fp16_gpu": {
+        "status": "superseded_v1_perface_gn",
+        "numel": 2211840.0,
+        "snr_db": 58.102,
+        "psnr_db": 80.617,
+        "cos": 0.9999993,
+        "mae": 0.0014725786814267395,
+        "max_abs": 0.021144866943359375
+      },
+      "cBottle_fp32_gpu": {
+        "status": "superseded_v1_perface_gn",
+        "numel": 2211840.0,
+        "snr_db": 119.838,
+        "psnr_db": 142.353,
+        "cos": 1,
+        "mae": 1.1988020087596009e-06,
+        "max_abs": 2.193450927734375e-05
+      },
+      "FourCastNet3_mlx_fp32": {
+        "numel": 129600,
+        "snr_db": 28.081,
+        "psnr_db": 45.777,
+        "cos": 0.9993177,
+        "mae": 60.58753018378476,
+        "max_abs": 1565.267578125
+      },
+      "FourCastNet3_mlx_fp16": {
+        "numel": 129600,
+        "snr_db": 368.867,
+        "psnr_db": 386.562,
+        "cos": null,
+        "mae": null,
+        "max_abs": null
+      },
+      "StormScopeMRMS_fp16_gpu": {
+        "status": "superseded_v1_single_expert",
+        "numel": 307328,
+        "snr_db": 53.464,
+        "psnr_db": 61.472,
+        "cos": 0.9999978,
+        "mae": 0.059867403852731885,
+        "max_abs": 3.3941917419433594
+      },
+      "StormScopeMRMS_fp32_gpu": {
+        "status": "superseded_v1_single_expert",
+        "numel": 307328,
+        "snr_db": 106.386,
+        "psnr_db": 114.393,
+        "cos": 1,
+        "mae": 7.795397514345657e-05,
+        "max_abs": 0.017337799072265625
+      },
+      "FourCastNet3_mlx_fp32_v2": {
+        "numel": 129600,
+        "snr_db": 102.599,
+        "psnr_db": 120.149,
+        "cos": 1,
+        "mae": 0.008860279535069878,
+        "max_abs": 0.267822265625
+      },
+      "FourCastNet3_mlx_bf16": {
+        "numel": 129600,
+        "snr_db": 33.487,
+        "psnr_db": 51.037,
+        "cos": 0.9997877,
+        "mae": 28.432921492479466,
+        "max_abs": 843.87109375
+      }
+    }
+  },
+  "real_data_end_to_end_verification": {
+    "fourcastnet3_milton_48h_mlx_bf16": {
+      "input": "Real NOAA GFS 0.25-deg global 72-ch analyses (721x1440): 2024-10-08 00Z -> 2024-10-10 00Z",
+      "op_parity_vs_makani_fp32": {
+        "full_encode": {
+          "cos": 1.0,
+          "snr_db": 101.73
+        },
+        "block0_global_sht": {
+          "cos": 1.0,
+          "snr_db": 94.84
+        },
+        "block1_metal_disco": {
+          "cos": 1.0,
+          "snr_db": 87.25
+        }
+      },
+      "step1_bf16_vs_fp32_74_75M": {
+        "cos": 0.9999565,
+        "snr_db": 40.52,
+        "bf16_s": 13.5,
+        "fp32_s": 18.9
+      },
+      "rollout_8steps_mean_s": 24.75,
+      "global_48h_pearson_r_vs_gfs": {
+        "z500": 0.99605,
+        "mslp": 0.95118,
+        "t2m": 0.98922,
+        "t850": 0.9879
+      },
+      "milton_48h_track_error_km": 103.0
+    },
+    "stormscope_flash_milton_oct9_60min": {
+      "input": "Real NOAA GOES-16 2024-10-09 17:11..19:01 UTC Cat 4 Hurricane Milton eye offshore FL",
+      "experts": 3,
+      "steps_6x10min_total_ms": 5117.4,
+      "step1_ms": 833.4,
+      "mean_step_ms": 852.9,
+      "pytorch_cpu_step1_ms": 5123.6,
+      "speedup_mean_vs_cpu_x": 6.01,
+      "step1_vs_pytorch_fp32": {
+        "cos": 1.0,
+        "snr_db": 78.38
+      },
+      "step1_10min_vs_noaa": {
+        "pearson_r": 0.99003,
+        "rmse_k": 3.13,
+        "persistence_rmse_k": 5.32
+      },
+      "step6_60min_vs_noaa": {
+        "pearson_r": 0.92363,
+        "rmse_k": 8.81,
+        "persistence_rmse_k": 11.82
+      }
+    },
+    "cbottle_global_gn_earth": {
+      "input": "Real NVlabs/cBottle AMIP monthly SST fields",
+      "single_step_fp16_ms": 794.4,
+      "single_step_fp32_ms": 488.9,
+      "single_step_fp16_vs_pytorch": {
+        "cos": 0.9999987,
+        "snr_db": 55.93
+      },
+      "single_step_fp32_vs_pytorch": {
+        "cos": 1.0,
+        "snr_db": 113.46
+      },
+      "full_18step_edm_earth_s": 25.06,
+      "amip_ocean_sst_pearson_r": 0.985,
+      "amip_ocean_mae_c": 1.99,
+      "halo_mismatches_vs_earth2grid": 0
+    },
+    "stormscope_nsrdb_milton_conus": {
+      "input": "Real NOAA GOES-16 2024-10-08 18:01 UTC (1,045,682 valid 3 km CONUS land pixels)",
+      "coreai_gpu_fp16_ms": 808.9,
+      "vs_pytorch_fp32": {
+        "cos": 0.9999982,
+        "snr_db": 37.89,
+        "rmse_wm2": 8.77
+      }
+    }
+  },
+  "fourcastnet3_idle_gpu": {
+    "model": "nvidia/fourcastnet3",
+    "host": "Mac15,9 M3 Max 48GB macOS 27.3 RC MLX 0.32.5",
+    "cpu_fp32_baseline_ms": 198891.0,
+    "mlx_bf16": {
+      "gpu_idle": true,
+      "weights_gb": 1.422,
+      "warmup_ms": 3593.77,
+      "step_times_ms": [
+        3254.69,
+        3263.77,
+        3276.25
+      ],
+      "p10_ms": 3254.69,
+      "median_ms": 3263.77,
+      "mean_ms": 3264.9,
+      "speedup_vs_cpu": 60.94,
+      "sht_2blocks_ms": [
+        500.9,
+        518.5,
+        514.5
+      ],
+      "disco_8blocks_ms": [
+        2753.5,
+        2745.1,
+        2761.6
+      ],
+      "disco_avg_per_block_ms": 344.2,
+      "sht_avg_per_block_ms": 255.6,
+      "peak_metal_gb": 11.24,
+      "finite": true,
+      "parity_fp64_oracle": {
+        "cos": 0.9997877,
+        "snr_db": 33.49
+      }
+    },
+    "mlx_fp32": {
+      "gpu_idle_warmup": true,
+      "weights_gb": 2.843,
+      "idle_step_ms": 8077.47,
+      "speedup_vs_cpu": 24.62,
+      "note": "Warmup completed cleanly on idle GPU (8,077.47 ms); timed loop stopped when another local GPU job started.",
+      "peak_metal_gb": 15.89,
+      "finite": true,
+      "parity_fp64_oracle": {
+        "cos": 1.0,
+        "snr_db": 102.6
+      }
+    }
+  }
+}

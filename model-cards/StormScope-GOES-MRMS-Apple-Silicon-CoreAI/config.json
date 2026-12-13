@@ -1,0 +1,28 @@
+{
+  "architectures": [
+    "StormScopeFlashDiT"
+  ],
+  "model_type": "stormscope-goes-mrms",
+  "base_model": "nvidia/stormscope-goes-mrms",
+  "runtime": "coreai",
+  "coreai_build": "3610.5.4",
+  "parameters_per_expert": 180770000,
+  "experts": [
+    "stormscope_flash_trunk_v2_high_fp16_gpu.h15c.aimodelc",
+    "stormscope_flash_trunk_v2_middle_fp16_gpu.h15c.aimodelc",
+    "stormscope_flash_trunk_v2_low_fp16_gpu.h15c.aimodelc"
+  ],
+  "input_shape": [
+    1,
+    61,
+    196,
+    196
+  ],
+  "output_shape": [
+    1,
+    2401,
+    768
+  ],
+  "preferred_compute": "gpu",
+  "license": "nvidia-open-model-license"
+}

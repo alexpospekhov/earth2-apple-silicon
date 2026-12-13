@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these Apple Silicon conversions, scripts, or benchmarks, please cite this repository and the original NVIDIA model papers."
+title: "NVIDIA Earth-2 on Apple Silicon"
+type: software
+authors:
+  - family-names: Pospekhov
+    given-names: Alex
+    orcid: "https://orcid.org/0009-0006-0382-4576"
+repository-code: "https://github.com/alexpospekhov/earth2-apple-silicon"
+url: "https://github.com/alexpospekhov/earth2-apple-silicon"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-13"
+keywords:
+  - apple-silicon
+  - mlx
+  - coreai
+  - earth-2
+  - weather-forecasting
+  - climate-ai
+  - fourcastnet
+  - cbottle
+  - stormscope
+  - nvidia

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img">
+  <title>FourCastNet 3 Idle M3 Max MLX Benchmark and Block-9 FP16 Overflow</title>
+  <desc>60.9x BF16 speedup and 24.6x FP32 speedup over CPU baseline, plus per-block peak activation exceeding the 65,504 FP16 ceiling at block 9.</desc>
+  <rect x="1" y="1" width="1198" height="608" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="48.0" y="52.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#e6edf3" text-anchor="start">FourCastNet 3 on Idle M3 Max MLX: 60.9x Speedup &amp; Block-9 Overflow</text>
+  <text x="48.0" y="82.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#8b949e" text-anchor="start">710.87M real params, 10 SNO blocks, 360x720 global 6h step · Pure Apple MLX 0.32.5 (zero PyTorch, zero CUDA)</text>
+  <rect x="48" y="108" width="540" height="454" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="72.0" y="144.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Full 10-Block Step Speedup vs CPU (higher is faster)</text>
+  <text x="72.0" y="188.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start">MLX BF16 (1.42 GB · 11.24 GB peak)</text>
+  <rect x="72" y="198" width="492.0" height="28" rx="6" fill="#21262d"/>
+  <rect x="72" y="198" width="440.9" height="28" rx="6" fill="#3fb950"/>
+  <text x="84.0" y="218.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#ffffff" text-anchor="start">60.9x · 3.26 s</text>
+  <text x="72.0" y="246.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8b949e" text-anchor="start">0 NaN · cos 0.99979 · 33.49 dB</text>
+  <text x="72.0" y="284.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start">MLX FP32 (2.84 GB · 15.89 GB peak)</text>
+  <rect x="72" y="294" width="492.0" height="28" rx="6" fill="#21262d"/>
+  <rect x="72" y="294" width="178.1" height="28" rx="6" fill="#58a6ff"/>
+  <text x="260.1" y="314.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start">24.6x · 8.08 s</text>
+  <text x="72.0" y="342.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8b949e" text-anchor="start">N=1 idle warmup · cos 1.00000 · 102.60 dB</text>
+  <text x="72.0" y="380.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start">PyTorch CPU FP32 (baseline)</text>
+  <rect x="72" y="390" width="492.0" height="28" rx="6" fill="#21262d"/>
+  <rect x="72" y="390" width="12.0" height="28" rx="6" fill="#8b949e"/>
+  <text x="94.0" y="410.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start">1.0x · 198.9 s</text>
+  <text x="72.0" y="438.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8b949e" text-anchor="start">Uncontended M3 Max CPU reference</text>
+  <rect x="72" y="464" width="492.0" height="38" rx="8" fill="#301618" stroke="#f85149" stroke-width="1.2"/>
+  <text x="86.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#f85149" text-anchor="start">MLX FP16 (1.42 GB): NaN in block 9 (&gt;65,504)</text>
+  <text x="72.0" y="530.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">BF16 3.26 s split: 2 SHT = 519 ms (16%) · 8 DISCO = 2,745 ms (84%)</text>
+  <rect x="612" y="108" width="540" height="454" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="636.0" y="144.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="start">Peak Activation max |x| by Block (log10 scale)</text>
+  <line x1="688.0" y1="451.1" x2="1124.0" y2="451.1" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="456.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">1</text>
+  <line x1="688.0" y1="405.2" x2="1124.0" y2="405.2" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="410.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">10</text>
+  <line x1="688.0" y1="359.4" x2="1124.0" y2="359.4" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="364.4" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">100</text>
+  <line x1="688.0" y1="313.5" x2="1124.0" y2="313.5" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="318.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">1K</text>
+  <line x1="688.0" y1="267.7" x2="1124.0" y2="267.7" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="272.7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">10K</text>
+  <line x1="688.0" y1="221.8" x2="1124.0" y2="221.8" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="226.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">100K</text>
+  <line x1="688.0" y1="176.0" x2="1124.0" y2="176.0" stroke="#262c36" stroke-width="1"/>
+  <text x="678.0" y="181.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="end">1M</text>
+  <rect x="688.0" y="176.0" width="436.0" height="54.3" fill="#f85149" opacity="0.10"/>
+  <line x1="688.0" y1="230.3" x2="1124.0" y2="230.3" stroke="#f85149" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="696.0" y="222.3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#f85149" text-anchor="start">FP16 ceiling = 65,504</text>
+  <polyline points="688.0,461.3 736.4,426.3 784.9,408.9 833.3,385.6 881.8,349.1 930.2,349.1 978.7,303.7 1027.1,277.9 1075.6,245.5 1124.0,189.6" fill="none" stroke="#d29922" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="688.0" cy="461.3" r="6.5" fill="#58a6ff" stroke="#161b22" stroke-width="2"/>
+  <text x="688.0" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B0</text>
+  <circle cx="736.4" cy="426.3" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="736.4" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B1</text>
+  <circle cx="784.9" cy="408.9" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="784.9" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B2</text>
+  <circle cx="833.3" cy="385.6" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="833.3" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B3</text>
+  <circle cx="881.8" cy="349.1" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="881.8" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B4</text>
+  <circle cx="930.2" cy="349.1" r="6.5" fill="#58a6ff" stroke="#161b22" stroke-width="2"/>
+  <text x="930.2" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B5</text>
+  <circle cx="978.7" cy="303.7" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="978.7" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B6</text>
+  <circle cx="1027.1" cy="277.9" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="1027.1" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B7</text>
+  <circle cx="1075.6" cy="245.5" r="6.5" fill="#d29922" stroke="#161b22" stroke-width="2"/>
+  <text x="1075.6" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="500" fill="#8b949e" text-anchor="middle">B8</text>
+  <circle cx="1124.0" cy="189.6" r="6.5" fill="#f85149" stroke="#161b22" stroke-width="2"/>
+  <text x="1124.0" y="498.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#e6edf3" text-anchor="middle">B9</text>
+  <line x1="974.0" y1="258.0" x2="1114.0" y2="193.6" stroke="#f85149" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="698.0" y="240.0" width="276.0" height="56.0" rx="8" fill="#0d1117" stroke="#f85149" stroke-width="1.5"/>
+  <text x="710.0" y="263.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700" fill="#f85149" text-anchor="start">Block 9: 503,255 (FP32)</text>
+  <text x="710.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="start">505,856 (BF16) · 7.7x &gt; FP16</text>
+  <circle cx="638" cy="528" r="6" fill="#58a6ff"/>
+  <text x="650.0" y="533.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">SHT global (B0, B5)</text>
+  <circle cx="818" cy="528" r="6" fill="#d29922"/>
+  <text x="830.0" y="533.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#8b949e" text-anchor="start">Folded DISCO (B1-4, B6-8)</text>
+  <circle cx="1040" cy="528" r="6" fill="#f85149"/>
+  <text x="1052.0" y="533.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f85149" text-anchor="start">B9 &gt; FP16</text>
+  <text x="48.0" y="590.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8b949e" text-anchor="start">Measured on idle M3 Max 40-core GPU (BF16 median of 3 runs: 3.25 / 3.26 / 3.28 s). Folded 3x3 Morlet DISCO saves 6.32 GB/block activation peak.</text>
+</svg>

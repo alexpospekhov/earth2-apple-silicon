@@ -1,0 +1,12 @@
+{
+  "architectures": ["StormCastUNet"],
+  "model_type": "stormscope-nsrdb",
+  "base_model": "nvidia/StormScope-NSRDB",
+  "runtime": "coreai",
+  "coreai_build": "3610.5.4",
+  "parameters": 6650000,
+  "full_grid": [1024, 1792],
+  "tile_grid": [256, 256],
+  "preferred_compute": "gpu",
+  "license": "openmdw-1.1"
+}
