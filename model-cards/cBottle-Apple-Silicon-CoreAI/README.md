@@ -34,14 +34,14 @@ Native Apple Core AI conversion of [nvidia/cbottle](https://huggingface.co/nvidi
 
 ## Measured benchmarks on M3 Max
 
-Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS 27.3 RC) for one full 12-face denoising step from 12x78x64x64 to 12x45x64x64 across 2,211,840 output values, verified against an independent IEEE-754 double-precision FP64 oracle.
+Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS 27.3 RC) for one single-step (`N=1`) 12-face denoising pass from 12x78x64x64 to 12x45x64x64 across 2,211,840 output values after the global 12-face GroupNorm rebuild, verified in float64 against PyTorch FP32.
 
-| Variant | Size (MB) | 1-step (ms) | FP64 cosine | SNR (dB) |
+| Variant | Size (MB) | 1-step N=1 (ms) | FP64 cosine | SNR (dB) |
 | --- | ---: | ---: | ---: | ---: |
 | Core AI GPU FP16 | 298.5 | 794.4 | 0.999999 | 55.93 |
 | Core AI GPU FP32 | 595.8 | 488.9 | 1.000000 | 113.46 |
 
-A complete 18-step EDM Planet Earth generation finishes in 25.06 s in FP16 on M3 Max GPU, recovering 0.9850 ocean Pearson correlation vs AMIP SST, 34.6 C Sahara highs, and -37.6 C Antarctica lows.
+On a single pass, FP16 carries extra global-norm cast overhead relative to FP32; a complete 18-step EDM Planet Earth generation finishes in 25.06 s in FP16 on M3 Max GPU, recovering 0.9850 ocean Pearson correlation vs AMIP SST, 34.6 C Sahara highs, and -37.6 C Antarctica lows.
 
 ## Quickstart
 

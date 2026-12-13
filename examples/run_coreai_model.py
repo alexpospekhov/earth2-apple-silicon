@@ -15,6 +15,7 @@ async def run_model(bundle: Path, compute: str, warmup: int, iters: int):
     t_load = time.perf_counter()
     cu = ComputeUnitKind.neural_engine() if compute == "ane" else ComputeUnitKind.gpu()
     opts = SpecializationOptions.from_preferred_compute_unit_kind(cu)
+    actual_compute = compute
     try:
         model = await AIModel.load(bundle, specialization_options=opts)
         fn = model.load_function("main")
@@ -22,6 +23,7 @@ async def run_model(bundle: Path, compute: str, warmup: int, iters: int):
         if compute != "ane":
             raise
         # Precompiled .h15c.aimodelc bundles already bake their AOT ANE regions inside MPSGraph.
+        actual_compute = "gpu-fallback (baked AOT ANE)"
         opts_fb = SpecializationOptions.from_preferred_compute_unit_kind(ComputeUnitKind.gpu())
         model = await AIModel.load(bundle, specialization_options=opts_fb)
         fn = model.load_function("main")
@@ -43,7 +45,7 @@ async def run_model(bundle: Path, compute: str, warmup: int, iters: int):
         lats.append((time.perf_counter() - t0) * 1000.0)
     lats.sort()
     shapes = {k: list(v.numpy().shape) for k, v in out.items()}
-    print(f"Loaded {bundle.name} ({compute}) in {load_s:.2f}s")
+    print(f"Loaded {bundle.name} ({actual_compute}) in {load_s:.2f}s")
     print(f"Latency ({iters} iters): p10={lats[max(0, iters//10)]:.2f} ms  median={lats[iters//2]:.2f} ms")
     print(f"Outputs: {shapes}")
 

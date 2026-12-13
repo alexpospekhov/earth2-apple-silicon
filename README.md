@@ -26,7 +26,7 @@
 
 Native Apple Silicon ports of four open NVIDIA Earth-2 v1.0 weather and climate models: FourCastNet 3, cBottle HEALPix 64, StormScope-GOES-MRMS, and StormScope-NSRDB. Every package runs locally on a 48 GB MacBook Pro with zero CUDA extensions and zero pickle weight files. Outputs were verified against upstream PyTorch FP32 references using independent IEEE-754 float64 cosine similarity and SNR checks, then validated end-to-end on real NOAA GFS, GOES-16, and AMIP Hurricane Milton observations.
 
-Upstream Earth-2 checkpoints depend on NATTEN neighborhood attention, custom HEALPix C++ halo kernels, complex spherical harmonic tensors, and PyTorch FFT paths that hang or fail on macOS. Porting all four models cleanly required native MLX BF16 with a custom Apple Metal CSR DISCO kernel for FourCastNet 3, plus calibrated Apple Core AI 1.0 GA Metal GPU bundles for cBottle and both StormScope models.
+Upstream Earth-2 checkpoints depend on NATTEN neighborhood attention, custom HEALPix C++ halo kernels, complex spherical harmonic tensors, and PyTorch FFT paths that hang or fail on macOS. Porting all four models required native MLX BF16 with a custom Apple Metal CSR DISCO kernel for FourCastNet 3, Apple Core AI 1.0 GA Metal GPU bundles for cBottle and StormScope-NSRDB, and calibrated FP16 trunks for StormScope-GOES-MRMS.
 
 ## Models
 
@@ -36,7 +36,7 @@ All measurements were recorded synchronously on one MacBook Pro (Mac15,9, Apple 
 | --- | --- | ---: | ---: | ---: |
 | [FourCastNet 3](./model-cards/FourCastNet3-Apple-Silicon-MLX/README.md) | MLX BF16 GPU | 1,422.0 | 3.26 s | 0.999788 |
 | [StormScope-GOES-MRMS](./model-cards/StormScope-GOES-MRMS-Apple-Silicon-CoreAI/README.md) | Core AI GPU FP16 | 1,041.3 | 852.9 ms | 1.000000 |
-| [cBottle HEALPix 64](./model-cards/cBottle-Apple-Silicon-CoreAI/README.md) | Core AI GPU FP16 | 298.5 | 794.4 ms | 0.999999 |
+| [cBottle HEALPix 64](./model-cards/cBottle-Apple-Silicon-CoreAI/README.md) | Core AI GPU FP16 | 298.5 | 794.4 ms (N=1) | 0.999999 |
 | [StormScope-NSRDB](./model-cards/StormScope-NSRDB-Apple-Silicon-CoreAI/README.md) | Core AI GPU FP16 | 12.3 | 747.9 ms | 0.9999999 |
 
 FourCastNet 3 reports the 10-block latent processor median step on an idle GPU. StormScope-GOES-MRMS reports a 3-expert 5-NFE nowcast step across 1,041.3 MB of high, middle, and low sigma trunks. cBottle reports the 1-step GlobalHPXGroupNorm denoiser across all 12x64x64 faces, and StormScope-NSRDB reports the full 1024x1792 CONUS irradiance synthetic median (747.9 ms; 808.9 ms on live Hurricane Milton input below).
@@ -47,10 +47,10 @@ FourCastNet 3 reports the 10-block latent processor median step on an idle GPU. 
 | Model | Target runtime | Size (MB) | Latency | SNR (dB) |
 | --- | --- | ---: | ---: | ---: |
 | StormScope-NSRDB full | Core AI GPU FP32 | 24.4 | 1,020.5 ms | 129.46 |
-| cBottle HEALPix 64 | Core AI GPU FP32 | 595.8 | 488.9 ms | 113.46 |
+| cBottle HEALPix 64 | Core AI GPU FP32 | 595.8 | 488.9 ms (N=1) | 113.46 |
 | FourCastNet 3 (10 blocks) | MLX FP32 GPU | 2,843.0 | 8.08 s (N=1) | 102.60 |
 
-*All 3 FP32 builds match PyTorch FP32 at 1.0000000 cosine. FourCastNet 3 MLX FP32 (8.08 s) is an N=1 idle-GPU warmup step.*
+*All 3 FP32 builds match PyTorch FP32 at 1.0000000 cosine. FourCastNet 3 MLX FP32 (8.08 s) and post-fix cBottle (794.4 ms FP16 / 488.9 ms FP32) are single-step N=1 measurements.*
 
 </details>
 
@@ -92,7 +92,7 @@ End-to-end 72-channel global 0.25-degree forecast (721x1440, 8 x 6h steps from 2
 
 ### 60-minute hurricane eye nowcast: StormScope Flash (3 experts, Core AI GPU)
 
-Six autoregressive 10-minute steps, each running 5 NFE across high, middle, and low sigma trunks, forecast real NOAA GOES-16 imagery of Hurricane Milton's eye approaching Tampa on 2024-10-09 from 18:01 to 19:01 UTC. The 60-minute rollout finishes in 5.12 s total at 852.9 ms/step, 6.01x faster than PyTorch CPU. Step 1 matches PyTorch FP32 at 1.000000 cosine and 78.38 dB SNR, while the +60 min forecast beats persistence at 8.81 K vs 11.82 K RMSE and 0.9236 Pearson r.
+Six autoregressive 10-minute steps, each running 5 NFE across high, middle, and low sigma trunks, forecast real NOAA GOES-16 imagery of Hurricane Milton's eye approaching Tampa on 2024-10-09 from 18:01 to 19:01 UTC. The 60-minute rollout finishes in 5.12 s total at 852.9 ms/step, 6.01x faster than PyTorch CPU. Step 1 matches PyTorch FP32 at 1.000000 cosine (78.38 dB un-demeaned brightness-temperature SNR; 53.46 dB normalized single-trunk FP16 SNR), while the +60 min forecast beats persistence at 8.81 K vs 11.82 K RMSE and 0.9236 Pearson r.
 
 <p align="center">
   <img src="./assets/showcase-stormscope-flash-milton.png" width="100%" alt="Live 3-expert StormScope Flash 60-minute Hurricane Milton eye nowcast on Apple M3 Max Core AI GPU vs real NOAA GOES-16 truth">
@@ -140,7 +140,7 @@ On an idle M3 Max GPU, MLX BF16 finishes a 10-block latent processor step in 3.2
 - FourCastNet 3 FP16 overflow: intermediate activations reach 503,255 in FP32 (505,856 in BF16) in block 9 (7.7x above the 65,504 FP16 ceiling), causing NaN outputs. BF16 preserves the FP32 exponent range at 1.42 GB and eliminates every NaN.
 - PyTorch MPS FFT hang: `torch.fft.rfft` hangs indefinitely on length 720 on macOS 27.3 RC; native MLX `mx.fft.rfft` completes both global SHT blocks in 518.5 ms.
 - ANE ceilings on spatial Earth-2 graphs: StormScope-GOES-MRMS crashed at load (`SIGSEGV -11`) on 2,401x2,401 attention, cBottle failed at load (`AIModelError 1`) on the 49,152-element HEALPix gather, and StormScope-NSRDB full CONUS exceeded the 32 MB ANE SRAM tiling timeout. All three run cleanly on Core AI Metal GPU.
-- Subtle numerical drift caught by real-data checks: initial cBottle per-face GroupNorm re-centered polar and desert faces (0.887 vs 0.9850 ocean SST r after switching to global 12-face GroupNorm), and initial StormScope Flash split-half RoPE, cosine-first time embedding, exact GELU, and uncalibrated FP16 cast caused NaN until aligned with PhysicsNeMo FlashDiT (1.000000 cosine, 78.38 dB SNR vs FP32).
+- Subtle numerical drift caught by real-data checks: initial cBottle per-face GroupNorm re-centered polar and desert faces (0.887 vs 0.9850 ocean SST r after switching to global 12-face GroupNorm), and initial StormScope Flash split-half RoPE, cosine-first time embedding, exact GELU, and uncalibrated FP16 cast caused NaN until aligned with PhysicsNeMo FlashDiT (1.000000 cosine, 78.38 dB physical-unit brightness-temperature SNR vs FP32).
 
 ## Licenses
 

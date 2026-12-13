@@ -20,7 +20,7 @@ tags:
 
 # StormScope-NSRDB on Apple Silicon (Core AI)
 
-Native Apple Core AI conversion of [nvidia/StormScope-NSRDB](https://huggingface.co/nvidia/StormScope-NSRDB), a 6.65M parameter StormCastUNet diffusion denoiser for 3 km CONUS solar irradiance forecasting over a 1024x1792 grid. Compiled ahead-of-time for Apple Silicon Metal GPU in full-CONUS FP16, full-CONUS FP32, and 256x256 tile FP16 variants.
+Native Apple Core AI conversion of [nvidia/StormScope-NSRDB](https://huggingface.co/nvidia/StormScope-NSRDB), a 6.65M parameter StormCastUNet deterministic irradiance regressor for 3 km CONUS solar irradiance prediction over a 1024x1792 grid. Compiled ahead-of-time for Apple Silicon Metal GPU in full-CONUS FP16, full-CONUS FP32, and 256x256 tile FP16 variants.
 
 <img src="./assets/showcase-stormscope-nsrdb-milton.png" alt="Live StormScope-NSRDB 3 km CONUS solar irradiance prediction during Category 5 Hurricane Milton on Apple M3 Max Core AI GPU" />
 

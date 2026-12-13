@@ -41,7 +41,7 @@ Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS
 | --- | ---: | --- |
 | 3-expert 5-NFE step (+10 min) | 852.9 ms mean | 6.01x faster vs 5,123.6 ms CPU |
 | 6-step autoregressive (+60 min) | 5.12 s total | 18:01 to 19:01 UTC Milton eye |
-| Step-1 Core AI vs PyTorch FP32 | 1.000000 cosine | 78.38 dB SNR across all 8 bands |
+| Step-1 Core AI vs PyTorch FP32 | 1.000000 cosine | 78.38 dB physical-unit SNR (53.46 dB norm) |
 | +10 min vs real NOAA GOES-16 | 0.9900 Pearson r | 3.13 K RMSE vs 5.32 K persistence |
 | +60 min vs real NOAA GOES-16 | 0.9236 Pearson r | 8.81 K RMSE vs 11.82 K persistence |
 
@@ -78,6 +78,7 @@ Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0
 
 - Apple Neural Engine compilation of the single-expert trunk produces a 351.2 MB single-region bundle, but `AIModel.load` crashes with SIGSEGV exit code -11 on the 2,401x2,401 attention matrix. Use the 3 calibrated Metal GPU FP16 expert bundles instead.
 - Static shape is pinned to 196x196 tiles covering 49x49 patches; larger CONUS mosaics require overlapping tile inference on the host.
+- Ships the three compiled FlashDiT expert trunks outputting `[1, 2401, 768]` features; the Flash interval linear head (`head_weight`, `head_bias`) and GOES normalization statistics remain upstream in [nvidia/stormscope-goes-mrms](https://huggingface.co/nvidia/stormscope-goes-mrms).
 - Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
 
 ## Credits and license
