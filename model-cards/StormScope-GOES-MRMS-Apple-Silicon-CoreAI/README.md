@@ -45,7 +45,7 @@ Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS
 | +10 min vs real NOAA GOES-16 | 0.9900 Pearson r | 3.13 K RMSE vs 5.32 K persistence |
 | +60 min vs real NOAA GOES-16 | 0.9236 Pearson r | 8.81 K RMSE vs 11.82 K persistence |
 
-Each compiled expert trunk (high, middle, and low) ships as a calibrated FP16 Core AI .h15c.aimodelc bundle on Metal GPU with zero pickle files.
+Each compiled expert trunk (high, middle, and low) ships as a 347.1 MB calibrated FP16 Core AI .h15c.aimodelc bundle (1,041.3 MB total) on Metal GPU with zero pickle files. Step 1 finishes in 833.4 ms (6.15x faster than PyTorch CPU).
 
 ## Quickstart
 
@@ -72,11 +72,11 @@ async def run():
 asyncio.run(run())
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon](https://github.com/alexpospekhov/earth2-apple-silicon).
+Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0. Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon](https://github.com/alexpospekhov/earth2-apple-silicon).
 
 ## Limitations and what failed
 
-- Apple Neural Engine compilation produces a 351.2 MB single-region bundle, but `AIModel.load` crashes with SIGSEGV exit code -11 on the 2,401x2,401 attention matrix. Use the 3 calibrated Metal GPU FP16 expert bundles instead.
+- Apple Neural Engine compilation of the single-expert trunk produces a 351.2 MB single-region bundle, but `AIModel.load` crashes with SIGSEGV exit code -11 on the 2,401x2,401 attention matrix. Use the 3 calibrated Metal GPU FP16 expert bundles instead.
 - Static shape is pinned to 196x196 tiles covering 49x49 patches; larger CONUS mosaics require overlapping tile inference on the host.
 - Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
 

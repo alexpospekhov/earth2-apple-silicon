@@ -43,7 +43,7 @@ Recorded synchronously on an idle Apple M3 Max 40-core GPU with 48 GB unified me
 
 MLX BF16 finishes three timed runs in 3.25 s, 3.26 s, and 3.28 s after a 3.59 s warmup, running 60.9x faster than 198.9 s CPU FP32 at 11.24 GB peak Metal memory. On the 3,263.8 ms median run, the 2 global SHT blocks take 518.5 ms and the 8 folded DISCO blocks take 2,745.1 ms.
 
-MLX FP32 completed an N=1 idle-GPU warmup step in 8.08 s, 24.6x faster than CPU, at 15.89 GB peak Metal memory. End-to-end 48-hour global 0.25-degree autoregressive validation (8 x 6h steps from 2024-10-08 00Z to 2024-10-10 00Z using a custom Apple Metal CSR DISCO kernel plus MLX SHT) reaches 0.999957 Step-1 BF16 vs FP32 cosine across 74.75M values and hits 0.9961 Z500, 0.9892 T2m, and 0.9512 MSLP global Pearson correlation vs real NOAA GFS, tracking Hurricane Milton to Florida landfall within 103 km.
+MLX FP32 completed an N=1 idle-GPU warmup step in 8.08 s, 24.6x faster than CPU, at 15.89 GB peak Metal memory. End-to-end 48-hour global 0.25-degree autoregressive validation (8 x 6h steps from 2024-10-08 00Z to 2024-10-10 00Z using a custom strip-evaluated Apple Metal CSR DISCO kernel plus MLX SHT, 13.50 s Step 1, 24.75 s/step mean, under 6 GB peak memory) reaches 0.999957 Step-1 BF16 vs FP32 cosine across 74.75M values and hits 0.9961 Z500, 0.9892 T2m, and 0.9512 MSLP global Pearson correlation vs real NOAA GFS, tracking Hurricane Milton to Florida landfall within 103 km.
 
 ## Quickstart
 

@@ -29,14 +29,14 @@ Native Apple Core AI conversion of [nvidia/cbottle](https://huggingface.co/nvidi
 ## What changed during porting
 
 1. Replaced the custom CUDA and C++ HEALPix spherical padding extension with an exact two-gather geodesic halo padding graph over all 12 HEALPix faces, matching earth2grid with 0 mismatches across 71,232 halo indices.
-2. Preserved global 12-face GroupNorm normalization (`[1, C, 12, H*W]`) instead of per-face batch normalization, raising real AMIP ocean SST correlation from 0.887 to 0.9850 with 1.99 C MAE over a full 18-step EDM Earth generation in 25.1 s on M3 Max GPU.
+2. Replaced per-face GroupNorm (which normalized each face independently along the batch axis) with global 12-face GroupNorm (`[1, C, 12, H*W]`), raising real AMIP ocean SST correlation from 0.887 to 0.9850 with 1.99 C MAE over a full 18-step EDM Earth generation in 25.1 s on M3 Max GPU.
 3. Compiled both FP16 and FP32 variants with coreai-build 3610.5.4 targeting macOS 27.3 and M3 Max h15c GPU specialization.
 
 ## Measured benchmarks on M3 Max
 
 Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS 27.3 RC) for one full 12-face denoising step from 12x78x64x64 to 12x45x64x64 across 2,211,840 output values, verified against an independent IEEE-754 double-precision FP64 oracle.
 
-| Variant | Size (MB) | Median (ms) | FP64 cosine | SNR (dB) |
+| Variant | Size (MB) | 1-step (ms) | FP64 cosine | SNR (dB) |
 | --- | ---: | ---: | ---: | ---: |
 | Core AI GPU FP16 | 298.5 | 794.4 | 0.999999 | 55.93 |
 | Core AI GPU FP32 | 595.8 | 488.9 | 1.000000 | 113.46 |
@@ -68,7 +68,7 @@ async def run():
 asyncio.run(run())
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon](https://github.com/alexpospekhov/earth2-apple-silicon).
+Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0. Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon](https://github.com/alexpospekhov/earth2-apple-silicon).
 
 ## Limitations and what failed
 

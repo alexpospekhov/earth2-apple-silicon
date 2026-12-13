@@ -43,7 +43,7 @@ Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS
 | Full 1024x1792 GPU FP32 | 24.38 | 968.5 | 1,020.5 | 129.46 |
 | Tile 256x256 GPU FP16 | 12.27 | 24.0 | 53.9 | 63.23 |
 
-Cosine similarity vs the FP32 PyTorch reference is 0.9999999 for full FP16 and tile FP16, and 1.0000000 for full FP32. On real NOAA GOES-16 Category 5 Hurricane Milton imagery across 1,045,682 valid 3 km CONUS land pixels, Core AI GPU FP16 finishes in 809 ms at 0.999998 cosine and 8.77 W/m2 RMSE vs PyTorch FP32.
+Cosine similarity vs the FP32 PyTorch reference is 0.9999999 for full FP16 and tile FP16, and 1.0000000 for full FP32. On real NOAA GOES-16 Category 5 Hurricane Milton imagery across 1,045,682 valid 3 km CONUS land pixels, Core AI GPU FP16 finishes in 808.9 ms at 0.999998 cosine, 37.89 dB SNR, and 8.77 W/m2 RMSE vs PyTorch FP32 (809.0 W/m2 clear noon in Austin vs 322.1 W/m2 in Tampa under Milton's cloud shield).
 
 ## Quickstart
 
@@ -67,7 +67,7 @@ async def run():
 asyncio.run(run())
 ```
 
-Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon](https://github.com/alexpospekhov/earth2-apple-silicon).
+Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0. Standalone runners, benchmarks, and sibling ports live in [earth2-apple-silicon](https://github.com/alexpospekhov/earth2-apple-silicon).
 
 ## Limitations and what failed
 
