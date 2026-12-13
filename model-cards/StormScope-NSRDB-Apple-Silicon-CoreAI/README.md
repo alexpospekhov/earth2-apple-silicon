@@ -16,9 +16,16 @@ tags:
   - earth-2
   - solar-irradiance
   - unet
+thumbnail: https://huggingface.co/alexpospekhov/StormScope-NSRDB-Apple-Silicon-CoreAI/resolve/main/assets/showcase-stormscope-nsrdb-milton.png
 ---
 
 # StormScope-NSRDB on Apple Silicon (Core AI)
+
+<p align="center">
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/StormScope-NSRDB">Base Model</a>
+</p>
 
 Native Apple Core AI conversion of [nvidia/StormScope-NSRDB](https://huggingface.co/nvidia/StormScope-NSRDB), a 6.65M parameter StormCastUNet deterministic irradiance regressor for 3 km CONUS solar irradiance prediction over a 1024x1792 grid. Compiled ahead-of-time for Apple Silicon Metal GPU in full-CONUS FP16, full-CONUS FP32, and 256x256 tile FP16 variants.
 
@@ -43,7 +50,7 @@ Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS
 | Full 1024x1792 GPU FP32 | 24.38 | 968.5 | 1,020.5 | 129.46 |
 | Tile 256x256 GPU FP16 | 12.27 | 24.0 | 53.9 | 63.23 |
 
-Cosine similarity vs the FP32 PyTorch reference is 0.9999999 for full FP16 and tile FP16, and 1.0000000 for full FP32. On real NOAA GOES-16 Category 5 Hurricane Milton imagery across 1,045,682 valid 3 km CONUS land pixels, Core AI GPU FP16 finishes in 808.9 ms at 0.999998 cosine, 37.89 dB SNR, and 8.77 W/m2 RMSE vs PyTorch FP32 (809.0 W/m2 clear noon in Austin vs 322.1 W/m2 in Tampa under Milton's cloud shield).
+Cosine similarity vs the FP32 PyTorch reference is 0.9999999 for full FP16 and tile FP16, and 1.0000000 for full FP32. On real NOAA GOES-16 Category 5 Hurricane Milton imagery across 1,045,682 valid 3 km CONUS land pixels, Core AI GPU FP16 finishes a live N=1 pass in 808.9 ms at 0.999998 cosine, 37.89 dB physical-unit W/m2 SNR, and 8.77 W/m2 RMSE vs PyTorch FP32 (the 747.9 ms / 66.22 dB row above is the warmed normalized-tensor median) (809.0 W/m2 clear noon in Austin vs 322.1 W/m2 in Tampa under Milton's cloud shield).
 
 ## Quickstart
 
@@ -72,6 +79,7 @@ Run with `USE_OS_COREAI=1` on M3 Max (h15c, macOS 27.3+) and `coreai-core` 1.0.0
 ## Limitations and what failed
 
 - Full 1024x1792 Apple Neural Engine compilation exceeds the 32 MB ANE SRAM tiling budget and fails compile timeout; the 256x256 ANE bundle fails at runtime load (`AIModelError 1`). Metal GPU specialization compiles in under 2 s and reaches 129.46 dB in FP32.
+- Full-frame 1024x1792 Core AI GPU inference peaks at 17 to 22 GB `phys_footprint` (with 13 GB swapped under concurrent load) despite the 12.3 MB bundle size; use the 256x256 tiled build on 16 to 24 GB Macs.
 - Ships compiled Core AI .h15c.aimodelc packages only; zero pickle files.
 
 ## Credits and license

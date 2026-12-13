@@ -84,7 +84,9 @@ All four Earth-2 models were run end-to-end on public NOAA and AMIP inputs on M3
 
 ### Global 48-hour forecast: FourCastNet 3 (Apple Metal CSR DISCO + MLX BF16)
 
-End-to-end 72-channel global 0.25-degree forecast (721x1440, 8 x 6h steps from 2024-10-08 00Z to 2024-10-10 00Z) using a custom Apple Metal CSR DISCO kernel plus FP32 MLX SHT. Op-level parity against official NVIDIA makani PyTorch FP32 hits 1.0000000 cosine (87.3 to 101.7 dB), Step-1 BF16 vs FP32 reaches 0.999957 cosine across 74.75M values, and the +48h forecast hits 0.9961 Z500 and 0.9512 MSLP global correlation vs real NOAA GFS while tracking Hurricane Milton to Florida landfall within 103 km.
+End-to-end 72-channel global 0.25-degree forecast on a 721x1440 grid (8 x 6h steps from 2024-10-08 00Z to 2024-10-10 00Z) using a custom Apple Metal CSR DISCO kernel plus FP32 MLX SHT. Full-resolution rollout runs in 13.50 s on Step 1 and 24.75 s/step mean, finishing 8 steps in 198.0 s under 6 GB peak Metal memory; the 3.26 s benchmark below measures the 360x720 10-block latent core.
+
+Op-level parity against official NVIDIA makani PyTorch FP32 hits 1.0000000 cosine across 87.3 to 101.7 dB SNR. Step-1 BF16 vs FP32 reaches 0.999957 cosine across 74.75M values, and the +48h forecast hits 0.9961 Z500 and 0.9512 MSLP global correlation vs real NOAA GFS while tracking Hurricane Milton to Florida landfall within 103 km.
 
 <p align="center">
   <img src="./assets/showcase-fourcastnet3-milton-48h-mlx.png" width="100%" alt="Live FourCastNet 3 48-hour global 0.25-degree Hurricane Milton forecast on Apple M3 Max MLX BF16 vs real NOAA GFS landfall truth">
@@ -103,12 +105,12 @@ Six autoregressive 10-minute steps, each running 5 NFE across high, middle, and 
 Full 18-step EDM Planet Earth generation from real NVlabs AMIP monthly SST fields in 25.1 s on M3 Max GPU using exact global 12-face GroupNorm and zero-mismatch geodesic halo padding. Recovers 0.9850 ocean Pearson correlation vs AMIP SST (1.99 C MAE), 34.6 C Sahara highs, and -37.6 C Antarctica lows.
 
 <p align="center">
-  <img src="./assets/showcase-cbottle-earth-globe.png" width="100%" alt="Live cBottle 18-step Planet Earth global 2 m temperature generated on Apple M3 Max Core AI GPU from real AMIP SST">
+  <img src="./assets/showcase-cbottle-earth-globe.png" width="100%" alt="Live cBottle 18-step Planet Earth 3D TCWV globe, OLR cloud tops, and global 2 m temperature generated on Apple M3 Max Core AI GPU from real AMIP SST">
 </p>
 
 ### 3 km CONUS solar irradiance: StormScope-NSRDB (Core AI GPU)
 
-Full 1024x1792 CONUS solar GHI field during Category 5 Hurricane Milton (2024-10-08 18:01 UTC) in 809 ms on M3 Max GPU, matching PyTorch FP32 across 1,045,682 valid land pixels at 0.999998 cosine and 8.77 W/m2 RMSE.
+Full 1024x1792 CONUS solar GHI field during Category 5 Hurricane Milton (2024-10-08 18:01 UTC) in 808.9 ms on a live N=1 M3 Max GPU pass (747.9 ms warmed normalized-tensor median at 66.22 dB SNR), matching PyTorch FP32 across 1,045,682 valid land pixels at 0.999998 cosine, 37.89 dB physical-unit W/m2 SNR, and 8.77 W/m2 RMSE.
 
 <p align="center">
   <img src="./assets/showcase-stormscope-nsrdb-milton.png" width="100%" alt="Live StormScope-NSRDB 3 km CONUS solar irradiance map during Category 5 Hurricane Milton on Apple M3 Max Core AI GPU">
@@ -116,7 +118,7 @@ Full 1024x1792 CONUS solar GHI field during Category 5 Hurricane Milton (2024-10
 
 ## FourCastNet 3 on idle M3 Max MLX
 
-FourCastNet 3 combines 2 global spherical harmonic transform blocks with 8 local 9-basis Morlet DISCO blocks across a 360x720 global atmospheric grid with 641 prognostic and 36 auxiliary channels. Materializing the 9-basis intermediate feature map costs 6.32 GB per block in FP32, so contracting learned weights with fixed 3x3 Morlet filters at load time collapses each latent DISCO block into one 3x3 Metal convolution at 116.10 dB single-block SNR.
+FourCastNet 3 combines 2 global spherical harmonic transform blocks with 8 local 9-basis Morlet DISCO blocks across a 360x720 global atmospheric grid with 641 latent channels and 36 auxiliary channels. Materializing the 9-basis intermediate feature map costs 6.32 GB per block in FP32, so contracting learned weights with fixed 3x3 Morlet filters at load time collapses each latent DISCO block into one 3x3 Metal convolution at 116.10 dB single-block SNR.
 
 <p align="center">
   <picture>
@@ -148,6 +150,6 @@ Each converted weight package retains the exact license of its upstream NVIDIA E
 
 - Apache 2.0: `FourCastNet 3`, `cBottle`
 - OpenMDW-1.1: `StormScope-NSRDB`
-- NVIDIA Open Model License: `stormscope-goes-mrms`
+- NVIDIA Open Model License: `StormScope-GOES-MRMS`
 
 All original model architectures, training corpora, and base weights belong to NVIDIA Corporation and their respective authors. Scripts and benchmarks in this repository are licensed under [Apache-2.0](LICENSE).

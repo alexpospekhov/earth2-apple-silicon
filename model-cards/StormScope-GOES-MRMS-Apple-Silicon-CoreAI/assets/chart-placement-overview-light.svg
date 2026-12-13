@@ -59,7 +59,7 @@
   <text x="48.0" y="413.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Kumo-Anomaly</text>
   <text x="48.0" y="431.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI ANE FP16</text>
   <rect x="410.0" y="403" width="178.5" height="24" rx="5" fill="#1a7f37"/>
-  <text x="598.5" y="421.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">50.1 ms (2.26x GPU)</text>
+  <text x="598.5" y="421.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">50.1 ms/step (2.26x GPU)</text>
   <rect x="1028" y="401" width="124" height="28" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1"/>
   <text x="1090.0" y="420.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#1a7f37" text-anchor="middle">0.999906</text>
   <rect x="36" y="438" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>
@@ -85,7 +85,7 @@
   <text x="48.0" y="593.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">cBottle HEALPix 64</text>
   <text x="48.0" y="611.0" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#59636e" text-anchor="start">Core AI GPU FP16</text>
   <rect x="410.0" y="583" width="304.6" height="24" rx="5" fill="#0969da"/>
-  <text x="724.6" y="601.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">794.4 ms (18x 25.1s)</text>
+  <text x="724.6" y="601.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start">794.4 ms/NFE (18-step 25.1s)</text>
   <rect x="1028" y="581" width="124" height="28" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1"/>
   <text x="1090.0" y="600.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="700" fill="#0969da" text-anchor="middle">0.999999</text>
   <rect x="36" y="618" width="1128" height="42" rx="6" fill="#f6f8fa" opacity="0.65"/>

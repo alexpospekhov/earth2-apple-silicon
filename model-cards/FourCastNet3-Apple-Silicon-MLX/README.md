@@ -14,9 +14,17 @@ tags:
   - spherical-neural-operator
   - bfloat16
   - on-device
+thumbnail: https://huggingface.co/alexpospekhov/FourCastNet3-Apple-Silicon-MLX/resolve/main/assets/showcase-fourcastnet3-milton-48h-mlx.png
 ---
 
 # FourCastNet 3 on Apple Silicon (MLX)
+
+<p align="center">
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/fourcastnet3">Base Model</a> |
+  <a href="https://huggingface.co/papers/2507.12144">Paper (arXiv:2507.12144)</a>
+</p>
 
 Pure Apple MLX conversion of the 10-block latent processor from [nvidia/fourcastnet3](https://huggingface.co/nvidia/fourcastnet3), with 710.87M real parameters on a 360x720 global atmospheric grid. Complex spectral weights are split into pure-real safetensors with zero PyTorch, zero CUDA, and zero pickle files. On an idle M3 Max GPU, MLX BF16 runs a 10-block latent step in 3.26 s median, 60.9x faster than 198.9 s CPU FP32.
 
@@ -33,13 +41,13 @@ Pure Apple MLX conversion of the 10-block latent processor from [nvidia/fourcast
 
 ## Measured benchmarks on M3 Max
 
-Recorded synchronously on an idle Apple M3 Max 40-core GPU with 48 GB unified memory, macOS 27.3 RC, and MLX 0.32.5 across a 10-block latent processor step on a 360x720 grid with 641 prognostic and 36 auxiliary channels. Single-step outputs were compared against PyTorch CPU FP32 on a 129,600-element verification slice with cosine and SNR computed in IEEE-754 float64.
+Recorded synchronously on an idle Apple M3 Max 40-core GPU with 48 GB unified memory, macOS 27.3 RC, and MLX 0.32.5 across a 10-block latent processor step on a 360x720 grid with 641 latent channels and 36 auxiliary channels. Single-step outputs were compared against PyTorch CPU FP32 on a 129,600-element verification slice with cosine and SNR computed in IEEE-754 float64.
 
 | Variant | Size (GB) | Idle step (s) | FP64 cosine | SNR (dB) |
 | --- | ---: | ---: | ---: | ---: |
 | MLX BF16 | 1.42 | 3.26 | 0.999788 | 33.49 |
 | MLX FP32 | 2.84 | 8.08 (N=1) | 1.000000 | 102.60 |
-| MLX FP16 | 1.42 | NaN | NaN | NaN |
+| MLX FP16 | 1.42 | N/A (NaN out) | NaN | NaN |
 
 MLX BF16 finishes three timed runs in 3.25 s, 3.26 s, and 3.28 s after a 3.59 s warmup, running 60.9x faster than 198.9 s CPU FP32 at 11.24 GB peak Metal memory. On the 3,263.8 ms median run, the 2 global SHT blocks take 518.5 ms and the 8 folded DISCO blocks take 2,745.1 ms.
 
@@ -70,7 +78,7 @@ Original architecture and weights by NVIDIA Corporation ([nvidia/fourcastnet3](h
 @misc{nvidia2026fourcastnet3,
   title  = {FourCastNet 3: A geometric approach to probabilistic machine-learning weather forecasting},
   author = {Bonev, Boris and Kurth, Thorsten and Mahesh, Ankur and NVIDIA Earth-2 Team},
-  year   = {2026},
+  year   = {2025},
   url    = {https://huggingface.co/nvidia/fourcastnet3}
 }
 ```

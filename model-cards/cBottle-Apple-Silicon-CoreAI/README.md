@@ -15,13 +15,21 @@ tags:
   - climate
   - healpix
   - diffusion
+thumbnail: https://huggingface.co/alexpospekhov/cBottle-Apple-Silicon-CoreAI/resolve/main/assets/showcase-cbottle-earth-globe.png
 ---
 
 # cBottle HEALPix 64 on Apple Silicon (Core AI)
 
+<p align="center">
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/cbottle">Base Model</a> |
+  <a href="https://huggingface.co/papers/2505.06474">Paper (arXiv:2505.06474)</a>
+</p>
+
 Native Apple Core AI conversion of [nvidia/cbottle](https://huggingface.co/nvidia/cbottle), a 148.82M parameter HEALPix level-6 SongUNetHPX64 generative climate model predicting 45 global atmospheric and ocean fields across 12x64x64 spherical faces. Compiled ahead-of-time for Apple Silicon Metal GPU with zero PyTorch or CUDA dependencies at inference time.
 
-<img src="./assets/showcase-cbottle-earth-globe.png" alt="Live cBottle 18-step Planet Earth global 2 m temperature generated on Apple M3 Max Core AI GPU from real AMIP SST" />
+<img src="./assets/showcase-cbottle-earth-globe.png" alt="Live cBottle 18-step Planet Earth 3D TCWV globe, OLR cloud tops, and global 2 m temperature generated on Apple M3 Max Core AI GPU from real AMIP SST" />
 
 <img class="block dark:hidden" src="./assets/chart-placement-overview-light.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
 <img class="hidden dark:block" src="./assets/chart-placement-overview-dark.svg" alt="12-Model Apple Silicon placement, latency, and FP64 parity overview" />
@@ -41,7 +49,7 @@ Recorded synchronously on Apple M3 Max (40-core GPU, 48 GB unified memory, macOS
 | Core AI GPU FP16 | 298.5 | 794.4 | 0.999999 | 55.93 |
 | Core AI GPU FP32 | 595.8 | 488.9 | 1.000000 | 113.46 |
 
-On a single pass, FP16 carries extra global-norm cast overhead relative to FP32; a complete 18-step EDM Planet Earth generation finishes in 25.06 s in FP16 on M3 Max GPU, recovering 0.9850 ocean Pearson correlation vs AMIP SST, 34.6 C Sahara highs, and -37.6 C Antarctica lows.
+On a single pass, FP16 carries extra global-norm cast overhead relative to FP32; a complete 18-step 2nd-order Heun EDM Planet Earth generation (35 NFEs plus host scheduling) finishes in 25.06 s in FP16 on M3 Max GPU, recovering 0.9850 ocean Pearson correlation vs AMIP SST, 34.6 C Sahara highs, and -37.6 C Antarctica lows.
 
 ## Quickstart
 

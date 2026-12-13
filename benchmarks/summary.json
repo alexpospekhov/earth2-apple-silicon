@@ -1,7 +1,7 @@
 {
   "repository": "alexpospekhov/earth2-apple-silicon",
   "host": "MacBook Pro (Mac15,9), Apple M3 Max, 40-core GPU, 16-core h15c ANE, 48 GB UMA",
-  "software": "macOS 27.3 RC, Core AI 1.0 GA (coreai-build 3610.5.4), Core ML 9, MLX 0.32.5",
+  "software": "macOS 27.3 RC, Core AI 1.0 GA (coreai-build 3610.5.4), MLX 0.32.5",
   "models_count": 4,
   "hf_packages": [
     "alexpospekhov/FourCastNet3-Apple-Silicon-MLX",

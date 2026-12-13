@@ -16,9 +16,16 @@ tags:
   - earth-2
   - weather-nowcasting
   - dit
+thumbnail: https://huggingface.co/alexpospekhov/StormScope-GOES-MRMS-Apple-Silicon-CoreAI/resolve/main/assets/showcase-stormscope-flash-milton.png
 ---
 
 # StormScope GOES-MRMS Flash on Apple Silicon (Core AI)
+
+<p align="center">
+  <a href="https://github.com/alexpospekhov/earth2-apple-silicon">GitHub Code &amp; Scripts</a> |
+  <a href="https://huggingface.co/collections/alexpospekhov/nvidia-earth-2-on-apple-silicon-6b1e413ca5fe652cbde2c5aa">HF Collection</a> |
+  <a href="https://huggingface.co/nvidia/stormscope-goes-mrms">Base Model</a>
+</p>
 
 Native Apple Core AI conversion of the Flash DiT backbone from [nvidia/stormscope-goes-mrms](https://huggingface.co/nvidia/stormscope-goes-mrms), a 180.77M parameter 16-layer Diffusion Transformer with 2D axial RoPE and QK-Norm for GOES satellite and MRMS radar storm nowcasting. Compiled ahead-of-time for Apple Silicon Metal GPU with zero CUDA or NATTEN runtime dependencies.
 

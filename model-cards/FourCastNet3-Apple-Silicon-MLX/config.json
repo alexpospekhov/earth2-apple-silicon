@@ -6,7 +6,7 @@
   "mlx_version": "0.32.5",
   "real_parameters": 710870000,
   "grid_shape": [360, 720],
-  "prognostic_channels": 641,
+  "latent_channels": 641,
   "auxiliary_channels": 36,
   "variants": {
     "bf16": {"file": "fcn3_weights_bf16.safetensors", "size_gb": 1.422},
